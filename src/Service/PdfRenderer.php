@@ -32,6 +32,9 @@ final class PdfRenderer
     /** width of the text column of an A4 page with 18 mm margins, in points */
     private const TEXT_WIDTH = 493;
 
+    /** the logo starts 10 mm from the top and must end above the rule at 22 mm, in mm */
+    public const LOGO_MAX_HEIGHT = 10.0;
+
     /** @var array<string, string> weight/style => config key of the font file */
     private const FONT_STYLES = [
         'normal normal' => 'regular',
@@ -162,8 +165,9 @@ final class PdfRenderer
 
             if ($logo) {
                 [$w, $h] = \getimagesize($logo) ?: [0, 0];
-                if ($w > 0) {
-                    $canvas->image($logo, $left, 10 * $mm, $logoWidth * $mm, $logoWidth * $mm * $h / $w);
+                if ($w > 0 && $h > 0) {
+                    [$width, $height] = self::fitLogo($w, $h, $logoWidth);
+                    $canvas->image($logo, $left, 10 * $mm, $width * $mm, $height * $mm);
                 }
             } elseif ('' !== $siteName) {
                 $canvas->text($left, 18 * $mm, $siteName, $bold, 14, $primary);
@@ -181,6 +185,27 @@ final class PdfRenderer
                 $canvas->text($left, $baseline + 10, $footerCompany, $font, 7, $grey);
             }
         });
+    }
+
+    /**
+     * Size of the logo in mm: as wide as "logo_width" allows, but at most LOGO_MAX_HEIGHT high, so it stays between the
+     * top margin (10 mm) and the rule (22 mm). The aspect ratio is kept.
+     *
+     * @return array{float, float} width and height in mm
+     *
+     * @internal
+     */
+    public static function fitLogo(int $pixelWidth, int $pixelHeight, float $maxWidth, float $maxHeight = self::LOGO_MAX_HEIGHT): array
+    {
+        $width = $maxWidth;
+        $height = $maxWidth * $pixelHeight / $pixelWidth;
+
+        if ($height > $maxHeight) {
+            $height = $maxHeight;
+            $width = $maxHeight * $pixelWidth / $pixelHeight;
+        }
+
+        return [$width, $height];
     }
 
     /**
