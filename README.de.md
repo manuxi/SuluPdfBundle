@@ -54,7 +54,7 @@ Link zum PDF im Template:
 sulu_pdf:
     paper: A4
     logo: 'public/images/logo.{locale}.png'   # PNG oder JPG; "{locale}" wird ersetzt; ohne Logo steht der Seitenname
-    logo_width: 50                            # mm
+    logo_width: 50                            # mm, größte Breite; das Logo ist höchstens 10 mm hoch
     site_name: 'Beispiel GmbH'
     colors:
         primary: '#2f6fed'                    # Linie, Akzente, Kästen; dunklere/hellere Töne werden abgeleitet
@@ -90,6 +90,8 @@ sulu_pdf:
 ```
 
 Pfade sind absolut oder relativ zum Projektverzeichnis.
+
+`enabled: false` unter `profiles.<name>` schaltet ein Profil ab, auch ein mitgeliefertes (`pages`, `articles`, `events`): für diesen Inhalt gibt es dann kein PDF. Die Schalter im Auszug-Reiter erscheinen, solange `excerpt.<name>` an ist; den also ebenfalls abschalten.
 
 ## Profile
 

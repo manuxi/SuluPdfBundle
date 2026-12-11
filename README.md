@@ -54,7 +54,7 @@ Link to the PDF in a template:
 sulu_pdf:
     paper: A4
     logo: 'public/images/logo.{locale}.png'   # PNG or JPG; "{locale}" is replaced; without a logo the site name is printed
-    logo_width: 50                            # mm
+    logo_width: 50                            # mm, largest width; the logo is at most 10 mm high
     site_name: 'Example Inc.'
     colors:
         primary: '#2f6fed'                    # rule, accents, boxes; darker/lighter shades are derived
@@ -90,6 +90,8 @@ sulu_pdf:
 ```
 
 Paths are absolute or relative to the project directory.
+
+`enabled: false` under `profiles.<name>` switches a profile off, also a bundled one (`pages`, `articles`, `events`): there is no PDF for that content at all. The switches in the excerpt tab are shown as long as `excerpt.<name>` is on, so switch that off as well.
 
 ## Profiles
 
