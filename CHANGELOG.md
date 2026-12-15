@@ -2,7 +2,7 @@
 
 All notable changes of this bundle. The versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.4.2] - 2026-12-15
 
 ### Fixed
 

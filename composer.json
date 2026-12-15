@@ -4,10 +4,6 @@
     "description": "PDF download for Sulu content: renders the public page of an article, event or page and sets its content into a designed PDF layout",
     "license": "MIT",
     "homepage": "https://github.com/manuxi/SuluPdfBundle",
-    "support": {
-        "issues": "https://github.com/manuxi/SuluPdfBundle/issues",
-        "source": "https://github.com/manuxi/SuluPdfBundle"
-    },
     "keywords": [
         "sulu",
         "suluCms",
@@ -21,6 +17,10 @@
             "email": "manu@bytefresser.de"
         }
     ],
+    "support": {
+        "issues": "https://github.com/manuxi/SuluPdfBundle/issues",
+        "source": "https://github.com/manuxi/SuluPdfBundle"
+    },
     "require": {
         "php": "^8.2",
         "ext-dom": "*",
