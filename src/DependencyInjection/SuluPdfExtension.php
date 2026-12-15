@@ -120,6 +120,8 @@ class SuluPdfExtension extends Extension implements PrependExtensionInterface
         $bundles = $container->getParameter('kernel.bundles');
         $connection = new Reference('doctrine.dbal.default_connection');
         $registered = [];
+        // sulu_pdf.profiles.<name>.enabled: false switches a bundled profile off: it is not registered at all
+        $off = static fn (string $name): bool => false === ($config['profiles'][$name]['enabled'] ?? true);
 
         // readers of the excerpt switches, one per kind of content that has them (sulu_pdf.excerpt.*)
         $readers = [];
@@ -131,12 +133,12 @@ class SuluPdfExtension extends Extension implements PrependExtensionInterface
 
         // articles: the excerpt switches (sulu_pdf.excerpt.articles) or, without them, the per-article switches of the
         // article configuration bundle
-        if (isset($readers['articles'])) {
+        if (isset($readers['articles']) && !$off('articles')) {
             $container->setDefinition(ExcerptProfile::class . '.articles', (new Definition(ExcerptProfile::class))
                 ->setArguments(['articles', $readers['articles'], (new Definition(PdfRules::class))->setFactory([ArticleProfile::class, 'themeRules']), true])
                 ->addTag('sulu_pdf.profile'));
             $registered['articles'] = true;
-        } elseif (\class_exists(ArticleConfigurationResolver::class) && isset($bundles['SuluArticleConfigurationBundle'])) {
+        } elseif (!$off('articles') && \class_exists(ArticleConfigurationResolver::class) && isset($bundles['SuluArticleConfigurationBundle'])) {
             $container->setDefinition(ArticleProfile::class, (new Definition(ArticleProfile::class))
                 ->setArguments([new Reference(ArticleConfigurationResolver::class), $connection])
                 ->addTag('sulu_pdf.profile'));
@@ -144,7 +146,7 @@ class SuluPdfExtension extends Extension implements PrependExtensionInterface
         }
 
         // pages: per-page switches in the excerpt tab (sulu_pdf.excerpt.pages)
-        if (isset($readers['pages'])) {
+        if (isset($readers['pages']) && !$off('pages')) {
             $container->setDefinition(ExcerptProfile::class . '.pages', (new Definition(ExcerptProfile::class))
                 ->setArguments(['pages', $readers['pages'], new Definition(PdfRules::class), false])
                 ->addTag('sulu_pdf.profile'));
